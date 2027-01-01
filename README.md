@@ -185,6 +185,21 @@ to get started!
 
 ## Environment setup
 
+### Processing scripts on Ubuntu
+
+For the Python scripts in `datasets/processing_scripts`, use a separate environment on Ubuntu 22.04 with Python 3.10. The full Conda export below contains macOS build identifiers. The smaller requirements file skips those builds.
+
+```bash
+python3.10 -m venv "$HOME/.venvs/primekg-processing"
+source "$HOME/.venvs/primekg-processing"/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-processing.txt
+python -m pip check
+PYTHONPATH=datasets/processing_scripts python tests/check_processing.py
+```
+
+Run these commands from the repository root. The check reads synthetic CSV, XML and OBO inputs without downloading any datasets. This environment excludes notebooks, feature extraction and optional graph rendering.
+
 ### Using `pip`
 
 To install the dependencies required to run the PrimeKG code, use `pip`:

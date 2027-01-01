@@ -1,0 +1,6 @@
+# Python 3.10, datasets/processing_scripts (no notebook or graph rendering extras)
+beautifulsoup4
+goatools==1.4.12
+lxml
+numpy>=1.21.5,<2
+pandas==1.4.2
